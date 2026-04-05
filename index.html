@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mosconi Tirano – Elettrodomestici dal 1996</title>
+  <link rel="preconnect" href__="https://fonts.googleapis.com" />
+  <link rel="preconnect" href__="https://fonts.gstatic.com" crossorigin />
+  <link href__="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─────────────── CSS VARIABLES (from index.css) ─────────────── */
+    :root {
+      --font-sans: 'Inter', sans-serif;
+      --font-display: 'Playfair Display', serif;
+      --color-background: #fcfcfc;
+      --color-foreground: #1a1f2e;
+      --color-card: #ffffff;
+      --color-primary: #1e2a3a;
+      --color-primary-fg: #fafafa;
+      --color-secondary: #f5f2ee;
+      --color-muted: #f3f4f6;
+      --color-muted-fg: #6b7280;
+      --color-accent: #c07a4e;
+      --color-accent-fg: #ffffff;
+      --color-border: #e5e8ef;
+      --color-green: #16a34a;
+      --radius: 0.5rem;
+    }
+
+    /* ─────────────── RESET & BASE ─────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-background);
+      color: var(--color-foreground);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+    img { display: block; max-width: 100%; }
+    ul { list-style: none; }
+    input, button { font-family: inherit; }
+
+    /* ─────────────── UTILITIES ─────────────── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 1rem; }
+    @media (min-width: 640px)  { .container { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .container { padding: 0 2rem; } }
+
+    .flex { display: flex; }
+    .flex-col { flex-direction: column; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+    .gap-5 { gap: 1.25rem; }
+    .gap-6 { gap: 1.5rem; }
+    .ml-auto { margin-left: auto; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .inset-0 { top:0; right:0; bottom:0; left:0; }
+    .overflow-hidden { overflow: hidden; }
+    .w-full { width: 100%; }
+    .h-full { height: 100%; }
+    .text-center { text-align: center; }
+    .font-sans { font-family: var(--font-sans); }
+    .font-display { font-family: var(--font-display); }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .font-medium { font-weight: 500; }
+    .uppercase { text-transform: uppercase; }
+    .tracking-wide { letter-spacing: 0.05em; }
+    .tracking-wider { letter-spacing: 0.1em; }
+    .tracking-widest { letter-spacing: 0.2em; }
+    .line-through { text-decoration: line-through; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .object-cover { object-fit: cover; }
+    .object-contain { object-fit: contain; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .border { border: 1px solid var(--color-border); }
+    .border-t { border-top: 1px solid var(--color-border); }
+    .border-b { border-bottom: 1px solid var(--color-border); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,.08), 0 2px 4px -1px rgba(0,0,0,.05); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,.08), 0 4px 6px -2px rgba(0,0,0,.04); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,.1), 0 10px 10px -5px rgba(0,0,0,.04); }
+    .transition { transition: all 0.2s ease; }
+    .cursor-pointer { cursor: pointer; }
+    .z-10 { z-index: 10; }
+    .z-20 { z-index: 20; }
+    .z-50 { z-index: 50; }
+    .flex-shrink-0 { flex-shrink: 0; }
+    .flex-1 { flex: 1; }
+
+    /* ─────────────── COLORS ─────────────── */
+    .bg-primary    { background-color: var(--color-primary); }
+    .bg-card       { background-color: var(--color-card); }
+    .bg-muted      { background-color: var(--color-muted); }
+    .bg-accent     { background-color: var(--color-accent); }
+    .bg-secondary  { background-color: var(--color-secondary); }
+    .text-primary  { color: var(--color-primary); }
+    .text-primary-fg { color: var(--color-primary-fg); }
+    .text-accent   { color: var(--color-accent); }
+    .text-muted    { color: var(--color-muted-fg); }
+    .text-white    { color: #ffffff; }
+    .text-green    { color: var(--color-green); }
+    .border-color  { border-color: var(--color-border); }
+
+    /* ─────────────── TOPBAR ─────────────── */
+    .topbar {
+      background: var(--color-primary);
+      color: var(--color-primary-fg);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 2.25rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
+    }
+    .topbar-left {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) { .topbar-left { display: flex; } }
+    .topbar-left span, .topbar-right a {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      color: var(--color-primary-fg);
+      opacity: 0.85;
+      transition: color 0.2s;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
+    .topbar-right a:hover, .topbar-left span:hover { color: var(--color-accent); opacity: 1; }
+
+    /* ─────────────── NAVBAR ─────────────── */
+    .navbar {
+      background: var(--color-card);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--color-border);
+    }
+    .navbar-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+    }
+    @media (min-width: 1024px) { .navbar-main { height: 5rem; } }
+
+    /* Logo */
+    .logo-brand {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--color-primary);
+      line-height: 1;
+    }
+    @media (min-width: 1024px) { .logo-brand { font-size: 1.5rem; } }
+    .logo-sub {
+      font-size: 0.625rem;
+      letter-spacing: 0.2em;
+      color: var(--color-muted-fg);
+      margin-top: -0.125rem;
+    }
+
+    /* Search */
+    .search-bar {
+      display: none;
+      flex: 1;
+      max-width: 36rem;
+      margin: 0 2rem;
+    }
+    @media (min-width: 768px) { .search-bar { display: flex; } }
+    .search-wrap { position: relative; width: 100%; }
+    .search-input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 3rem 0 1.25rem;
+      background: var(--color-muted);
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .search-input:focus { border-color: var(--color-accent); background: var(--color-card); }
+    .search-btn {
+      position: absolute;
+      right: 0.25rem;
+      top: 0.25rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.2s;
+    }
+    .search-btn:hover { opacity: 0.88; }
+
+    /* Nav actions */
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    @media (min-width: 1024px) { .nav-actions { gap: 1rem; } }
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      color: var(--color-foreground);
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: var(--color-muted); }
+    .nav-btn-cart {
+      background: var(--color-primary);
+      color: var(--color-primary-fg);
+      border-radius: 0.5rem;
+    }
+    .nav-btn-cart:hover { opacity: 0.9; }
+    .nav-btn-wishlist { position: relative; display: none; }
+    @media (min-width: 640px) { .nav-btn-wishlist { display: flex; } }
+    .nav-btn-account { display: none; }
+    @media (min-width: 1024px) { .nav-btn-account { display: flex; } }
+    .badge-count {
+      position: absolute;
+      top: -0.125rem;
+      right: -0.125rem;
+      width: 1rem;
+      height: 1rem;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.625rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-menu-btn { display: flex; }
+    @media (min-width: 1024px) { .mobile-menu-btn { display: none; } }
+
+    /* Mega menu bar */
+    .mega-bar {
+      display: none;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-card);
+    }
+    @media (min-width: 1024px) { .mega-bar { display: block; } }
+    .mega-list { display: flex; align-items: center; }
+    .mega-item { position: relative; }
+    .mega-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.875rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: rgba(26,31,46,0.8);
+      white-space: nowrap;
+      transition: color 0.2s;
+      background: none;
+    }
+    .mega-btn:hover, .mega-item:hover .mega-btn { color: var(--color-accent); }
+    .mega-btn.highlight { color: var(--color-accent); font-weight: 600; }
+    .mega-dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 0.5rem;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,.1);
+      min-width: 15rem;
+      padding: 0.5rem 0;
+      z-index: 200;
+      animation: dropIn 0.15s ease;
+    }
+    @keyframes dropIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+    .mega-item:hover .mega-dropdown { display: block; }
+    .mega-dropdown a {
+      display: block;
+      padding: 0.625rem 1.25rem;
+      font-size: 0.875rem;
+      color: rgba(26,31,46,0.8);
+      transition: color 0.15s, background 0.15s;
+    }
+    .mega-dropdown a:hover { color: var(--color-accent); background: rgba(220,220,220,0.25); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      display: none;
+      border-top: 1px solid var(--color-border);
+      background: var(--color-card);
+      overflow: hidden;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav-inner { padding: 1rem; max-height: 70vh; overflow-y: auto; }
+    .mobile-search {
+      position: relative;
+      margin-bottom: 1rem;
+    }
+    .mobile-search input {
+      width: 100%;
+      height: 2.75rem;
+      padding: 0 3rem 0 1.25rem;
+      background: var(--color-muted);
+      border: none;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      outline: none;
+    }
+    .mobile-search svg {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-muted-fg);
+    }
+    .mobile-item-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-radius: 0.5rem;
+      color: var(--color-foreground);
+      transition: background 0.15s;
+    }
+    .mobile-item-btn:hover { background: var(--color-muted); }
+    .mobile-item-btn.highlight { color: var(--color-accent); }
+    .mobile-submenu { display: none; padding-left: 1rem; }
+    .mobile-submenu.open { display: block; }
+    .mobile-submenu a {
+      display: block;
+      padding: 0.625rem 0.75rem;
+      font-size: 0.875rem;
+      color: var(--color-muted-fg);
+      transition: color 0.15s;
+    }
+    .mobile-submenu a:hover { color: var(--color-accent); }
+    .mobile-footer-btns {
+      display: flex;
+      gap: 0.75rem;
+      border-top: 1px solid var(--color-border);
+      padding-top: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .mobile-footer-btns button {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem;
+      background: var(--color-muted);
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+    .chevron-icon { transition: transform 0.2s; }
+    .chevron-icon.open { transform: rotate(90deg); }
+
+    /* ─────────────── HERO SLIDER ─────────────── */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      overflow: hidden;
+      background: var(--color-primary);
+    }
+    @media (min-width: 640px)  { .hero { height: 500px; } }
+    @media (min-width: 1024px) { .hero { height: 600px; } }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .hero-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 6s ease;
+    }
+    .hero-slide.active img { transform: scale(1.04); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, rgba(30,42,58,0.92) 0%, rgba(30,42,58,0.55) 50%, transparent 100%);
+    }
+    .hero-content {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      padding: 0 1rem;
+    }
+    @media (min-width: 640px)  { .hero-content { padding: 0 1.5rem; } }
+    @media (min-width: 1024px) { .hero-content { padding: 0 2rem; max-width: 1280px; margin: 0 auto; left: 0; right: 0; } }
+    .hero-text { max-width: 36rem; }
+    .hero-chip {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      background: rgba(192,122,78,0.2);
+      color: var(--color-accent);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: 9999px;
+      margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    @media (min-width: 640px)  { .hero-title { font-size: 2.5rem; } }
+    @media (min-width: 1024px) { .hero-title { font-size: 3.25rem; } }
+    .hero-desc {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 28rem;
+    }
+    @media (min-width: 640px)  { .hero-desc { font-size: 1rem; } }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: opacity 0.2s;
+    }
+    .hero-cta:hover { opacity: 0.88; }
+    .hero-cta svg { transition: transform 0.2s; }
+    .hero-cta:hover svg { transform: translateX(4px); }
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 20;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      transition: background 0.2s;
+    }
+    @media (min-width: 640px) { .hero-arrow { width: 3rem; height: 3rem; } }
+    .hero-arrow:hover { background: rgba(255,255,255,0.22); }
+    .hero-arrow.prev { left: 1rem; }
+    .hero-arrow.next { right: 1rem; }
+    .hero-dots {
+      position: absolute;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .hero-dot {
+      height: 0.5rem;
+      border-radius: 9999px;
+      background: rgba(255,255,255,0.4);
+      width: 0.5rem;
+      transition: width 0.3s, background 0.3s;
+      cursor: pointer;
+    }
+    .hero-dot.active { width: 2rem; background: var(--color-accent); }
+
+    /* ─────────────── VALUE PROPS ─────────────── */
+    .vprops {
+      background: var(--color-card);
+      border-bottom: 1px solid var(--color-border);
+    }
+    .vprops-inner {
+      padding: 1.5rem 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media (min-width: 1024px) {
+      .vprops-inner { grid-template-columns: repeat(4, 1fr); gap: 2rem; }
+    }
+    .vprop {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .vprop-icon {
+      flex-shrink: 0;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(192,122,78,0.1);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-accent);
+    }
+    .vprop-title { font-size: 0.875rem; font-weight: 600; }
+    .vprop-desc  { font-size: 0.75rem; color: var(--color-muted-fg); }
+
+    /* ─────────────── SECTION HEADINGS ─────────────── */
+    .section-label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-accent);
+      margin-bottom: 0.25rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--color-foreground);
+    }
+    @media (min-width: 640px)  { .section-title { font-size: 2rem; } }
+    @media (min-width: 1024px) { .section-title { font-size: 2.5rem; } }
+
+    /* ─────────────── CATEGORIES ─────────────── */
+    .categories { padding: 4rem 0; }
+    @media (min-width: 1024px) { .categories { padding: 5rem 0; } }
+    .cat-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+    .cat-view-all {
+      display: none;
+      align-items: center;
+      gap: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--color-accent);
+      transition: text-decoration 0.2s;
+    }
+    @media (min-width: 640px) { .cat-view-all { display: flex; } }
+    .cat-view-all:hover { text-decoration: underline; }
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(3, 180px);
+      gap: 0.75rem;
+    }
+    @media (min-width: 640px)  { .cat-grid { grid-template-rows: repeat(3, 220px); gap: 1rem; } }
+    @media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 240px); } }
+    .cat-card {
+      position: relative;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+    }
+    .cat-card:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+    }
+    @media (min-width: 1024px) {
+      .cat-card:first-child { grid-column: span 2; grid-row: span 2; }
+    }
+    .cat-card img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    .cat-card:hover img { transform: scale(1.05); }
+    .cat-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.18) 60%, transparent 100%);
+    }
+    .cat-card-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem 1.25rem;
+    }
+    .cat-count { font-size: 0.7rem; font-weight: 500; color: rgba(255,255,255,0.7); }
+    .cat-name  { font-size: 0.9rem; font-weight: 600; color: #fff; margin-top: 0.125rem; }
+    @media (min-width: 640px)  { .cat-name { font-size: 1rem; } }
+    @media (min-width: 1024px) { .cat-name { font-size: 1.1rem; } }
+    .cat-arrow {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 2rem;
+      height: 2rem;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(4px);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .cat-card:hover .cat-arrow { opacity: 1; }
+
+    /* ─────────────── FEATURED PRODUCTS ─────────────── */
+    .products-section {
+      padding: 4rem 0;
+      background: rgba(243,244,246,0.45);
+    }
+    @media (min-width: 1024px) { .products-section { padding: 5rem 0; } }
+    .prod-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+    }
+    @media (min-width: 640px) { .prod-header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      padding: 0.25rem;
+      width: fit-content;
+    }
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border-radius: 9999px;
+      color: var(--color-muted-fg);
+      transition: background 0.2s, color 0.2s;
+    }
+    @media (min-width: 640px) { .tab-btn { font-size: 0.875rem; } }
+    .tab-btn.active {
+      background: var(--color-primary);
+      color: var(--color-primary-fg);
+    }
+    .tab-btn:hover:not(.active) { color: var(--color-foreground); }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px)  { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); gap: 1.25rem; } }
+
+    /* Product Card */
+    .pcard {
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+    .pcard:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,.08); }
+    .pcard-img-wrap {
+      position: relative;
+      aspect-ratio: 1/1;
+      background: rgba(243,244,246,0.5);
+      overflow: hidden;
+    }
+    .pcard-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 1.5rem;
+      transition: transform 0.5s ease;
+    }
+    .pcard:hover .pcard-img { transform: scale(1.05); }
+    .pcard-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      background: var(--color-accent);
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 700;
+      border-radius: 0.25rem;
+    }
+    .pcard-wish {
+      position: absolute;
+      top: 0.75rem;
+      right: 0.75rem;
+      width: 2rem;
+      height: 2rem;
+      background: rgba(255,255,255,0.82);
+      backdrop-filter: blur(4px);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .pcard-wish:hover { background: #fff; }
+    .pcard-wish svg { color: var(--color-muted-fg); width: 1rem; height: 1rem; }
+    .pcard-wish.liked svg { color: var(--color-accent); fill: var(--color-accent); }
+    .pcard-actions {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.75rem;
+      display: flex;
+      gap: 0.5rem;
+      transform: translateY(100%);
+      transition: transform 0.3s;
+    }
+    .pcard:hover .pcard-actions { transform: translateY(0); }
+    .pcard-add {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--color-primary);
+      color: var(--color-primary-fg);
+      padding: 0.625rem;
+      border-radius: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .pcard-add:hover { opacity: 0.9; }
+    .pcard-eye {
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(4px);
+      border-radius: 0.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s;
+    }
+    .pcard-eye:hover { background: #fff; }
+    .pcard-eye svg { color: var(--color-foreground); width: 1rem; height: 1rem; }
+    .pcard-body { padding: 1rem; }
+    .pcard-brand { font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent); }
+    .pcard-name  {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--color-foreground);
+      margin-top: 0.25rem;
+      line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pcard-price-row { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.75rem; }
+    .pcard-price     { font-size: 1.1rem; font-weight: 700; color: var(--color-foreground); }
+    .pcard-old       { font-size: 0.875rem; color: var(--color-muted-fg); text-decoration: line-through; }
+    .pcard-stock {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--color-green);
+      margin-top: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .stock-dot { width: 0.375rem; height: 0.375rem; background: var(--color-green); border-radius: 9999px; flex-shrink: 0; }
+    .view-all-wrap { display: flex; justify-content: center; margin-top: 2.5rem; }
+    .view-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 2rem;
+      border: 2px solid var(--color-primary);
+      color: var(--color-primary);
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      transition: background 0.2s, color 0.2s;
+    }
+    .view-all-btn:hover { background: var(--color-primary); color: var(--color-primary-fg); }
+
+    /* ─────────────── PROMO BANNER ─────────────── */
+    .promo { padding: 2rem 0; }
+    @media (min-width: 1024px) { .promo { padding: 2.5rem 0; } }
+    .promo-inner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #2a3a50 100%);
+      padding: 2.5rem 1.5rem;
+    }
+    @media (min-width: 640px)  { .promo-inner { padding: 2.5rem 2.5rem; } }
+    @media (min-width: 1024px) { .promo-inner { padding: 3.5rem 3.5rem; } }
+    .promo-circle1 {
+      position: absolute;
+      top: 0; right: 0;
+      width: 16rem; height: 16rem;
+      background: rgba(192,122,78,0.1);
+      border-radius: 9999px;
+      transform: translate(25%, -50%);
+    }
+    .promo-circle2 {
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 12rem; height: 12rem;
+      background: rgba(192,122,78,0.05);
+      border-radius: 9999px;
+      transform: translate(-50%, 50%);
+    }
+    .promo-body {
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    @media (min-width: 1024px) { .promo-body { flex-direction: row; justify-content: space-between; } }
+    .promo-left { display: flex; align-items: center; gap: 1.25rem; }
+    .promo-icon-wrap {
+      display: none;
+      width: 4rem; height: 4rem;
+      background: rgba(192,122,78,0.2);
+      border-radius: 1rem;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--color-accent);
+    }
+    @media (min-width: 640px) { .promo-icon-wrap { display: flex; } }
+    .promo-text { text-align: center; }
+    @media (min-width: 1024px) { .promo-text { text-align: left; } }
+    .promo-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    @media (min-width: 640px)  { .promo-title { font-size: 1.6rem; } }
+    @media (min-width: 1024px) { .promo-title { font-size: 2rem; } }
+    .promo-subtitle { font-size: 0.875rem; color: rgba(255,255,255,0.7); margin-top: 0.25rem; }
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+    .promo-btn:hover { opacity: 0.88; }
+    .promo-btn:hover svg { transform: translateX(4px); }
+    .promo-btn svg { transition: transform 0.2s; }
+
+    /* ─────────────── BRANDS ─────────────── */
+    .brands { padding: 4rem 0; }
+    @media (min-width: 1024px) { .brands { padding: 5rem 0; } }
+    .brands-head { text-align: center; margin-bottom: 2.5rem; }
+    .brands-desc { color: var(--color-muted-fg); font-size: 0.875rem; margin-top: 0.75rem; max-width: 32rem; margin-left: auto; margin-right: auto; }
+    .brands-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+    @media (min-width: 640px)  { .brands-grid { grid-template-columns: repeat(4, 1fr); } }
+    @media (min-width: 1024px) { .brands-grid { grid-template-columns: repeat(6, 1fr); } }
+    .brand-tile {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 5rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    @media (min-width: 640px) { .brand-tile { height: 6rem; } }
+    .brand-tile:hover { border-color: rgba(192,122,78,0.35); box-shadow: 0 4px 6px -1px rgba(0,0,0,.06); }
+    .brand-tile span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(107,114,128,0.5);
+      transition: color 0.2s;
+    }
+    @media (min-width: 640px) { .brand-tile span { font-size: 0.875rem; } }
+    .brand-tile:hover span { color: var(--color-foreground); }
+
+    /* ─────────────── NEWSLETTER ─────────────── */
+    .newsletter {
+      padding: 4rem 0;
+      background: rgba(243,244,246,0.45);
+    }
+    @media (min-width: 1024px) { .newsletter { padding: 5rem 0; } }
+    .newsletter-inner { max-width: 32rem; margin: 0 auto; text-align: center; }
+    .newsletter-desc { color: var(--color-muted-fg); font-size: 0.875rem; margin-top: 0.75rem; }
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 2rem;
+    }
+    @media (min-width: 640px) { .newsletter-form { flex-direction: row; } }
+    .newsletter-input {
+      flex: 1;
+      height: 3rem;
+      padding: 0 1.25rem;
+      background: var(--color-card);
+      border: 1px solid var(--color-border);
+      border-radius: 9999px;
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.2s;
+      font-family: var(--font-sans);
+    }
+    .newsletter-input:focus { border-color: var(--color-accent); }
+    .newsletter-btn {
+      height: 3rem;
+      padding: 0 1.5rem;
+      background: var(--color-accent);
+      color: #fff;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+    .newsletter-btn:hover { opacity: 0.88; }
+    .newsletter-note { font-size: 0.75rem; color: var(--color-muted-fg); margin-top: 1rem; }
+
+    /* ─────────────── FOOTER ─────────────── */
+    .footer { background: var(--color-primary); color: var(--color-primary-fg); }
+    .footer-grid {
+      padding: 3rem 0 4rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 640px)  { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; padding: 4rem 0; } }
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .footer-brand-sub { font-size: 0.65rem; letter-spacing: 0.2em; color: rgba(255,255,255,0.45); margin-top: 0.125rem; }
+    .footer-about { font-size: 0.875rem; color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 22rem; margin: 1rem 0 1.5rem; }
+    .footer-contact { display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-contact a, .footer-contact p {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-contact a:hover { color: var(--color-accent); }
+    .footer-col-title { font-size: 0.875rem; font-weight: 600; color: #fff; margin-bottom: 1rem; letter-spacing: 0.04em; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.625rem; }
+    .footer-links a { font-size: 0.875rem; color: rgba(255,255,255,0.5); transition: color 0.2s; }
+    .footer-links a:hover { color: var(--color-accent); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 1.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+    @media (min-width: 640px) { .footer-bottom { flex-direction: row; justify-content: space-between; } }
+    .footer-copy { font-size: 0.75rem; color: rgba(255,255,255,0.38); }
+    .footer-socials { display: flex; align-items: center; gap: 0.75rem; }
+    .social-link {
+      width: 2.25rem;
+      height: 2.25rem;
+      background: rgba(255,255,255,0.1);
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.7);
+      transition: background 0.2s, color 0.2s;
+    }
+    .social-link:hover { background: var(--color-accent); color: #fff; }
+
+    /* ─────────────── SVG ICONS ─────────────── */
+    svg { display: inline-block; vertical-align: middle; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     TOP BAR
+══════════════════════════════════════════════════ -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h13.18"/><path d="M18 18h3"/><path d="M16 6h4l2 6"/><circle cx="7" cy="20" r="2"/><circle cx="19" cy="20" r="2"/></svg>
+          Spedizione gratuita sopra €99
+        </span>
+        <span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          Garanzia Italia 2 anni
+        </span>
+      </div>
+      <div class="topbar-right">
+        <a href__="tel:0342701385">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.15 3.34 2 2 0 0 1 3.12 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+          0342 701385
+        </a>
+        <a href__="mailto:info@mosconitirano.com">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          info@mosconitirano.com
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVBAR
+══════════════════════════════════════════════════ -->
+<header class="navbar">
+  <div class="container">
+    <div class="navbar-main">
+      <!-- Logo -->
+      <a href__="#" style="display:flex;flex-direction:column;flex-shrink:0;">
+        <span class="logo-brand">MOSCONI</span>
+        <span class="logo-sub">TIRANO · DAL 1996</span>
+      </a>
+
+      <!-- Search -->
+      <div class="search-bar">
+        <div class="search-wrap">
+          <input class="search-input" type="text" placeholder="Cerca prodotti, marchi e categorie..." />
+          <button class="search-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="nav-actions">
+        <!-- mobile search icon -->
+        <button class="nav-btn" style="display:flex;" id="mobileSearchBtn" onclick="return false;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <style>@media(min-width:768px){#mobileSearchBtn{display:none!important;}}</style>
+
+        <!-- account -->
+        <button class="nav-btn nav-btn-account">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span style="font-size:.875rem;">Account</span>
+        </button>
+
+        <!-- wishlist -->
+        <button class="nav-btn nav-btn-wishlist">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          <span class="badge-count">3</span>
+        </button>
+
+        <!-- cart -->
+        <button class="nav-btn nav-btn-cart">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+          <span style="display:none;font-size:.875rem;font-weight:500;" id="cartText">0,00 €</span>
+          <style>@media(min-width:640px){#cartText{display:inline!important;}}</style>
+        </button>
+
+        <!-- hamburger -->
+        <button class="nav-btn mobile-menu-btn" id="hamburger" onclick="toggleMobileMenu()">
+          <svg id="iconMenu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+          <svg id="iconX" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Mega Menu -->
+  <nav class="mega-bar">
+    <div class="container">
+      <ul class="mega-list">
+
+        <!-- Elettrodomestici Cucina -->
+        <li class="mega-item">
+          <button class="mega-btn">
+            Elettrodomestici Cucina
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega-dropdown">
+            <a href__="#">Essiccatori Domestici</a>
+            <a href__="#">Estrattori a Freddo</a>
+            <a href__="#">Planetarie</a>
+            <a href__="#">Friggitrici ad Aria</a>
+          </div>
+        </li>
+
+        <!-- Tutto per la Polenta -->
+        <li class="mega-item">
+          <button class="mega-btn">
+            Tutto per la Polenta
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega-dropdown">
+            <a href__="#">Paioli Induzione</a>
+            <a href__="#">Polentina Automatica</a>
+            <a href__="#">Ricambi Polentine</a>
+          </div>
+        </li>
+
+        <!-- Grandi Elettrodomestici -->
+        <li class="mega-item">
+          <button class="mega-btn">
+            Grandi Elettrodomestici
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mega-dropdown">
+            <a href__="#">Frigoriferi</a>
+            <a href__="#">Congelatori</a>
+            <a href__="#">Forni da Incasso</a>
+            <a href__="#">Piani Cottura Induzione</a>
+            <a href__="#">Cappe</a>
+            <a href__="#">Lavelli Cucina</a>
+          </div>
+        </li>
+
+        <li class="mega-item"><button class="mega-btn">Barbecue e Fornelli</button></li>
+        <li class="mega-item"><button class="mega-btn">Pietra Ollare</button></li>
+        <li class="mega-item"><button class="mega-btn">Trattamento Aria</button></li>
+        <li class="mega-item"><button class="mega-btn">Coltelli Cucina</button></li>
+        <li class="mega-item"><button class="mega-btn highlight">Offerte</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-nav" id="mobileNav">
+    <div class="mobile-nav-inner">
+      <!-- Mobile Search -->
+      <div class="mobile-search">
+        <input type="text" placeholder="Cerca prodotti..." />
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </div>
+
+      <!-- Elettrodomestici Cucina -->
+      <div>
+        <button class="mobile-item-btn" onclick="toggleSub('sub1',this)">
+          Elettrodomestici Cucina
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="mobile-submenu" id="sub1">
+          <a href__="#">Essiccatori Domestici</a>
+          <a href__="#">Estrattori a Freddo</a>
+          <a href__="#">Planetarie</a>
+          <a href__="#">Friggitrici ad Aria</a>
+        </div>
+      </div>
+
+      <!-- Tutto per la Polenta -->
+      <div>
+        <button class="mobile-item-btn" onclick="toggleSub('sub2',this)">
+          Tutto per la Polenta
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="mobile-submenu" id="sub2">
+          <a href__="#">Paioli Induzione</a>
+          <a href__="#">Polentina Automatica</a>
+          <a href__="#">Ricambi Polentine</a>
+        </div>
+      </div>
+
+      <!-- Grandi Elettrodomestici -->
+      <div>
+        <button class="mobile-item-btn" onclick="toggleSub('sub3',this)">
+          Grandi Elettrodomestici
+          <svg class="chevron-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+        <div class="mobile-submenu" id="sub3">
+          <a href__="#">Frigoriferi</a>
+          <a href__="#">Congelatori</a>
+          <a href__="#">Forni da Incasso</a>
+          <a href__="#">Piani Cottura Induzione</a>
+          <a href__="#">Cappe</a>
+          <a href__="#">Lavelli Cucina</a>
+        </div>
+      </div>
+
+      <div><button class="mobile-item-btn">Barbecue e Fornelli</button></div>
+      <div><button class="mobile-item-btn">Pietra Ollare</button></div>
+      <div><button class="mobile-item-btn">Trattamento Aria</button></div>
+      <div><button class="mobile-item-btn">Coltelli Cucina</button></div>
+      <div><button class="mobile-item-btn highlight">Offerte</button></div>
+
+      <div class="mobile-footer-btns">
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Account
+        </button>
+        <button>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Preferiti
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════
+     HERO SLIDER
+══════════════════════════════════════════════════ -->
+<section class="hero" id="heroSlider">
+
+  <!-- Slide 1 -->
+  <div class="hero-slide active" data-slide="0">
+    <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/784822598_generated_06297c26.png" alt="La Cucina dei Tuoi Sogni" />
+    <div class="hero-overlay"></div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide" data-slide="1">
+    <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/9df085ec8_generated_725a2914.png" alt="Tutto per la Polenta" />
+    <div class="hero-overlay"></div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide" data-slide="2">
+    <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/397d01bcf_generated_ce366019.png" alt="Friggitrici ad Aria" />
+    <div class="hero-overlay"></div>
+  </div>
+
+  <!-- Content overlay -->
+  <div class="hero-content">
+    <div class="hero-text">
+      <span class="hero-chip" id="heroSubtitle">Nuova Collezione 2026</span>
+      <h1 class="hero-title" id="heroTitle">La Cucina dei Tuoi Sogni</h1>
+      <p class="hero-desc" id="heroDesc">Scopri i migliori elettrodomestici da incasso dei brand più prestigiosi. Qualità garantita dal 1996.</p>
+      <a href__="#" class="hero-cta" id="heroCta">
+        <span id="heroCtaText">Scopri di Più</span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- Arrows -->
+  <button class="hero-arrow prev" onclick="heroSlide(-1)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+  </button>
+  <button class="hero-arrow next" onclick="heroSlide(1)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goToSlide(0)"></button>
+    <button class="hero-dot" onclick="goToSlide(1)"></button>
+    <button class="hero-dot" onclick="goToSlide(2)"></button>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     VALUE PROPS
+══════════════════════════════════════════════════ -->
+<div class="vprops">
+  <div class="container">
+    <div class="vprops-inner">
+
+      <div class="vprop">
+        <div class="vprop-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h13.18"/><path d="M18 18h3"/><path d="M16 6h4l2 6"/><circle cx="7" cy="20" r="2"/><circle cx="19" cy="20" r="2"/></svg>
+        </div>
+        <div>
+          <p class="vprop-title">Spedizione Gratuita</p>
+          <p class="vprop-desc">Su ordini oltre €99</p>
+        </div>
+      </div>
+
+      <div class="vprop">
+        <div class="vprop-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div>
+          <p class="vprop-title">Garanzia 2 Anni</p>
+          <p class="vprop-desc">Su tutti i prodotti</p>
+        </div>
+      </div>
+
+      <div class="vprop">
+        <div class="vprop-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/></svg>
+        </div>
+        <div>
+          <p class="vprop-title">Assistenza Dedicata</p>
+          <p class="vprop-desc">Supporto esperto</p>
+        </div>
+      </div>
+
+      <div class="vprop">
+        <div class="vprop-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        </div>
+        <div>
+          <p class="vprop-title">Pagamenti Sicuri</p>
+          <p class="vprop-desc">Carte, PayPal, Bonifico</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════
+     CATEGORIES
+══════════════════════════════════════════════════ -->
+<section class="categories">
+  <div class="container">
+    <div class="cat-header">
+      <div>
+        <span class="section-label">Esplora</span>
+        <h2 class="section-title">Le Nostre Categorie</h2>
+      </div>
+      <a href__="#" class="cat-view-all">
+        Vedi tutte
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="cat-grid">
+
+      <!-- Card 1 — large (spans 2 cols & 2 rows) -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/1ef0fc55f_generated_c1a43878.png" alt="Elettrodomestici Cucina" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">45+ prodotti</p>
+          <h3 class="cat-name">Elettrodomestici Cucina</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/74ad37aa7_generated_a0aacdda.png" alt="Tutto per la Polenta" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">20+ prodotti</p>
+          <h3 class="cat-name">Tutto per la Polenta</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/5df94ca5a_generated_3e06073b.png" alt="Barbecue e Fornelli" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">15+ prodotti</p>
+          <h3 class="cat-name">Barbecue e Fornelli</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/4515e7652_generated_d36f3579.png" alt="Pietra Ollare" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">10+ prodotti</p>
+          <h3 class="cat-name">Pietra Ollare</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/4869386c1_generated_e45e93c3.png" alt="Grandi Elettrodomestici" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">60+ prodotti</p>
+          <h3 class="cat-name">Grandi Elettrodomestici</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href__="#" class="cat-card">
+        <img src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/ff261912a_generated_5e68394a.png" alt="Trattamento Aria" />
+        <div class="cat-card-overlay"></div>
+        <div class="cat-card-body">
+          <p class="cat-count">12+ prodotti</p>
+          <h3 class="cat-name">Trattamento Aria</h3>
+        </div>
+        <div class="cat-arrow">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     FEATURED PRODUCTS
+══════════════════════════════════════════════════ -->
+<section class="products-section">
+  <div class="container">
+    <div class="prod-header">
+      <div>
+        <span class="section-label">I Nostri Prodotti</span>
+        <h2 class="section-title">Prodotti in Evidenza</h2>
+      </div>
+      <div class="tab-bar">
+        <button class="tab-btn active" onclick="setTab(0,this)">Più Venduti</button>
+        <button class="tab-btn" onclick="setTab(1,this)">Novità</button>
+        <button class="tab-btn" onclick="setTab(2,this)">In Offerta</button>
+      </div>
+    </div>
+
+    <div class="product-grid">
+
+      <!-- Product 1 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/1606a877e_generated_a2b38053.png" alt="Planetaria Professionale 5L" />
+          <span class="pcard-badge">-15%</span>
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">KitchenAid</p>
+          <h3 class="pcard-name">Planetaria Professionale 5L</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€449,00</span>
+            <span class="pcard-old">€529,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/b0118592f_generated_2575883a.png" alt="Friggitrice ad Aria 5.5L Digital" />
+          <span class="pcard-badge">Best Seller</span>
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Classe Italia</p>
+          <h3 class="pcard-name">Friggitrice ad Aria 5.5L Digital</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€89,90</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/5e59e6b36_generated_b512f1ce.png" alt="Paiolo Elettrico Polentamatic 26cm Rame" />
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">LAR</p>
+          <h3 class="pcard-name">Paiolo Elettrico Polentamatic 26cm Rame</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€130,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/ed9674494_generated_b80e9fd3.png" alt="Forno da Incasso Multifunzione" />
+          <span class="pcard-badge">Novità</span>
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Bosch</p>
+          <h3 class="pcard-name">Forno da Incasso Multifunzione</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€679,00</span>
+            <span class="pcard-old">€799,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/0b02d35ce_generated_e2b00506.png" alt="Bistecchiera Pietra Ollare 30x40cm" />
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Mosconi</p>
+          <h3 class="pcard-name">Bistecchiera Pietra Ollare 30x40cm</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€33,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/aff57a3b1_generated_6697ba0b.png" alt="Estrattore a Freddo Professionale" />
+          <span class="pcard-badge">-20%</span>
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Classe Italia</p>
+          <h3 class="pcard-name">Estrattore a Freddo Professionale</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€199,00</span>
+            <span class="pcard-old">€249,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/a64cb92c0_generated_e5882345.png" alt="Set Coltelli Professionali Chef" />
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Sanelli</p>
+          <h3 class="pcard-name">Set Coltelli Professionali Chef</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€125,00</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="pcard">
+        <div class="pcard-img-wrap">
+          <img class="pcard-img" src="https://media.base44.com/images/public/69d284b9d25d3b54999955be/fe25ff209_generated_29affa2d.png" alt="Decoder Satellitare TivùSat HD" />
+          <span class="pcard-badge">Novità</span>
+          <button class="pcard-wish" onclick="toggleWish(this)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <div class="pcard-actions">
+            <button class="pcard-add">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+              Aggiungi
+            </button>
+            <button class="pcard-eye">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="pcard-body">
+          <p class="pcard-brand">Digiquest</p>
+          <h3 class="pcard-name">Decoder Satellitare TivùSat HD</h3>
+          <div class="pcard-price-row">
+            <span class="pcard-price">€79,90</span>
+          </div>
+          <p class="pcard-stock"><span class="stock-dot"></span> In magazzino</p>
+        </div>
+      </div>
+
+    </div><!-- /product-grid -->
+
+    <div class="view-all-wrap">
+      <a href__="#" class="view-all-btn">
+        Vedi Tutti i Prodotti
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     PROMO BANNER
+══════════════════════════════════════════════════ -->
+<section class="promo">
+  <div class="container">
+    <div class="promo-inner">
+      <div class="promo-circle1"></div>
+      <div class="promo-circle2"></div>
+      <div class="promo-body">
+        <div class="promo-left">
+          <div class="promo-icon-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+          </div>
+          <div class="promo-text">
+            <h3 class="promo-title">Offerte Smaltimento Negozio</h3>
+            <p class="promo-subtitle">Sconti fino al 50% su articoli selezionati. Approfittane finché durano!</p>
+          </div>
+        </div>
+        <a href__="#" class="promo-btn">
+          Scopri le Offerte
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     BRAND SHOWCASE
+══════════════════════════════════════════════════ -->
+<section class="brands">
+  <div class="container">
+    <div class="brands-head">
+      <span class="section-label">I Migliori Brand</span>
+      <h2 class="section-title">Marchi di Prestigio</h2>
+      <p class="brands-desc">Collaboriamo con i migliori marchi mondiali per offrirti solo prodotti di altissima qualità.</p>
+    </div>
+    <div class="brands-grid">
+      <div class="brand-tile"><span>Bosch</span></div>
+      <div class="brand-tile"><span>Miele</span></div>
+      <div class="brand-tile"><span>Siemens</span></div>
+      <div class="brand-tile"><span>Neff</span></div>
+      <div class="brand-tile"><span>KitchenAid</span></div>
+      <div class="brand-tile"><span>Gaggenau</span></div>
+      <div class="brand-tile"><span>Whirlpool</span></div>
+      <div class="brand-tile"><span>Liebherr</span></div>
+      <div class="brand-tile"><span>AEG</span></div>
+      <div class="brand-tile"><span>Franke</span></div>
+      <div class="brand-tile"><span>Sanelli</span></div>
+      <div class="brand-tile"><span>LAR</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     NEWSLETTER
+══════════════════════════════════════════════════ -->
+<section class="newsletter">
+  <div class="container">
+    <div class="newsletter-inner">
+      <span class="section-label">Resta Aggiornato</span>
+      <h2 class="section-title" style="font-size:1.75rem;">Iscriviti alla Newsletter</h2>
+      <p class="newsletter-desc">Ricevi in anteprima le nostre offerte, novità e promozioni esclusive direttamente nella tua casella email.</p>
+      <div class="newsletter-form">
+        <input class="newsletter-input" type="email" placeholder="La tua email..." />
+        <button class="newsletter-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          Iscriviti
+        </button>
+      </div>
+      <p class="newsletter-note">Nessuno spam. Puoi disiscriverti in qualsiasi momento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+
+      <!-- Brand Column -->
+      <div>
+        <p class="footer-brand-name">MOSCONI</p>
+        <p class="footer-brand-sub">TIRANO · DAL 1996</p>
+        <p class="footer-about">Da oltre 25 anni il tuo punto di riferimento per elettrodomestici e prodotti per la casa in Valtellina. Qualità, competenza e assistenza garantita.</p>
+        <div class="footer-contact">
+          <a href__="tel:0342701385">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.15 3.34 2 2 0 0 1 3.12 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16z"/></svg>
+            0342 701385
+          </a>
+          <a href__="mailto:info@mosconitirano.com">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            info@mosconitirano.com
+          </a>
+          <p>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            Via Stelvio, Tirano (SO) - Valtellina
+          </p>
+        </div>
+      </div>
+
+      <!-- Categorie -->
+      <div>
+        <h4 class="footer-col-title">Categorie</h4>
+        <div class="footer-links">
+          <a href__="#">Elettrodomestici Cucina</a>
+          <a href__="#">Tutto per la Polenta</a>
+          <a href__="#">Grandi Elettrodomestici</a>
+          <a href__="#">Barbecue e Fornelli</a>
+          <a href__="#">Pietra Ollare</a>
+          <a href__="#">Coltelli Cucina</a>
+        </div>
+      </div>
+
+      <!-- Informazioni -->
+      <div>
+        <h4 class="footer-col-title">Informazioni</h4>
+        <div class="footer-links">
+          <a href__="#">Chi Siamo</a>
+          <a href__="#">Condizioni di Vendita</a>
+          <a href__="#">Politica di Reso</a>
+          <a href__="#">Spedizioni</a>
+          <a href__="#">Pagamenti</a>
+          <a href__="#">Privacy Policy</a>
+        </div>
+      </div>
+
+      <!-- Servizio Clienti -->
+      <div>
+        <h4 class="footer-col-title">Servizio Clienti</h4>
+        <div class="footer-links">
+          <a href__="#">Contattaci</a>
+          <a href__="#">FAQ</a>
+          <a href__="#">Traccia Ordine</a>
+          <a href__="#">Garanzia</a>
+          <a href__="#">Assistenza Tecnica</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Mosconi SNC - Tirano (SO). Tutti i diritti riservati. P.IVA 00123456789</p>
+      <div class="footer-socials">
+        <a href__="#" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a href__="#" class="social-link">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+  /* ── HERO SLIDER ── */
+  const heroData = [
+    {
+      subtitle: 'Nuova Collezione 2026',
+      title: 'La Cucina dei Tuoi Sogni',
+      desc: 'Scopri i migliori elettrodomestici da incasso dei brand più prestigiosi. Qualità garantita dal 1996.',
+      cta: 'Scopri di Più'
+    },
+    {
+      subtitle: 'Tradizione Valtellinese',
+      title: 'Tutto per la Polenta',
+      desc: "Paioli in rame, polentine elettriche e accessori per la polenta perfetta. La tradizione incontra l'innovazione.",
+      cta: 'Vedi Collezione'
+    },
+    {
+      subtitle: 'Cucina Intelligente',
+      title: 'Friggitrici ad Aria',
+      desc: 'Friggi senza olio, cucina con stile. Le migliori friggitrici ad aria selezionate per te.',
+      cta: 'Acquista Ora'
+    }
+  ];
+
+  let currentSlide = 0;
+  let slideTimer;
+
+  function updateHeroContent(idx) {
+    const d = heroData[idx];
+    document.getElementById('heroSubtitle').textContent = d.subtitle;
+    document.getElementById('heroTitle').textContent    = d.title;
+    document.getElementById('heroDesc').textContent     = d.desc;
+    document.getElementById('heroCtaText').textContent  = d.cta;
+  }
+
+  function goToSlide(idx) {
+    // Remove active from old
+    document.querySelectorAll('.hero-slide').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.hero-dot').forEach(d => d.classList.remove('active'));
+    // Set new
+    currentSlide = idx;
+    document.querySelectorAll('.hero-slide')[idx].classList.add('active');
+    document.querySelectorAll('.hero-dot')[idx].classList.add('active');
+    updateHeroContent(idx);
+    // Reset timer
+    clearInterval(slideTimer);
+    slideTimer = setInterval(() => heroSlide(1), 6000);
+  }
+
+  function heroSlide(dir) {
+    const total = heroData.length;
+    goToSlide((currentSlide + dir + total) % total);
+  }
+
+  // Auto-play
+  slideTimer = setInterval(() => heroSlide(1), 6000);
+
+  /* ── MOBILE MENU ── */
+  function toggleMobileMenu() {
+    const nav  = document.getElementById('mobileNav');
+    const menu = document.getElementById('iconMenu');
+    const x    = document.getElementById('iconX');
+    const open = nav.classList.toggle('open');
+    menu.style.display = open ? 'none'  : 'inline-block';
+    x.style.display    = open ? 'inline-block' : 'none';
+  }
+
+  function toggleSub(id, btn) {
+    const sub = document.getElementById(id);
+    const chev = btn.querySelector('.chevron-icon');
+    const open = sub.classList.toggle('open');
+    if (chev) chev.classList.toggle('open', open);
+  }
+
+  /* ── TABS ── */
+  function setTab(idx, btn) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+
+  /* ── WISHLIST TOGGLE ── */
+  function toggleWish(btn) {
+    btn.classList.toggle('liked');
+    const svg = btn.querySelector('svg');
+    if (btn.classList.contains('liked')) {
+      svg.style.fill   = 'var(--color-accent)';
+      svg.style.stroke = 'var(--color-accent)';
+    } else {
+      svg.style.fill   = 'none';
+      svg.style.stroke = 'var(--color-muted-fg)';
+    }
+  }
+</script>
+
+</body>
+</html>
